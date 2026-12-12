@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesión 04: Identificación y Evaluación de Riesgos (Edición Accesible ACACIA / UDL)</title>
+    <style>
+        /* ==========================================================================
+           SISTEMA DE ACCESIBILIDAD UNIVERSAL (Guía ACACIA / UDL / WCAG 2.1 AAA)
+           - Tipografía sin gracias (Sans-Serif): Trebuchet MS (Sección 3.1 ACACIA)
+           - Tamaño base >= 20px (~15-22pt escalable hasta 28px; nunca < 14pt - Sección 3.2)
+           - Independencia del color: texturas, bordes, símbolos y etiquetas (Sección 4.8 y 4.11)
+           ========================================================================== */
+        :root {
+            --bg-primary: #F8FAFC;
+            --bg-secondary: #FFFFFF;
+            --bg-accent: #EFF6FF;
+            --text-primary: #0F172A;
+            --text-secondary: #1E293B;
+            /* Paleta Institucional UADY / ACACIA Alto Contraste */
+            --brand-primary: #1E3A8A;      /* Azul marino profundo (Contraste > 10:1) */
+            --brand-acacia: #6B1D5C;       /* Púrpura institucional ACACIA (Contraste > 9:1) */
+            --brand-gold: #854D0E;         /* Dorado oscuro accesible (Contraste > 7:1) */
+            --status-ok-bg: #E0F2FE;
+            --status-ok-border: #0369A1;
+            --status-warn-bg: #FEF3C7;
+            --status-warn-border: #92400E;
+            --status-crit-bg: #FEE2E2;
+            --status-crit-border: #991B1B;
+            --border-color: #94A3B8;
+            --focus-ring: #6B1D5C;
+            --font-scale: 1;
+            --para-spacing: 1.25em;
+            --line-height: 1.65;
+            --font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', Verdana, sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0B1120;
+            --bg-secondary: #1E293B;
+            --bg-accent: #0F172A;
+            --text-primary: #F8FAFC;
+            --text-secondary: #E2E8F0;
+            --brand-primary: #7DD3FC;
+            --brand-acacia: #F0ABFC;
+            --brand-gold: #FDE047;
+            --status-ok-bg: #0C4A6E;
+            --status-ok-border: #7DD3FC;
+            --status-warn-bg: #451A03;
+            --status-warn-border: #FCD34D;
+            --status-crit-bg: #450A0A;
+            --status-crit-border: #FCA5A5;
+            --border-color: #64748B;
+            --focus-ring: #F0ABFC;
+        }
+
+        [data-theme="high-contrast"] {
+            --bg-primary: #000000;
+            --bg-secondary: #000000;
+            --bg-accent: #121212;
+            --text-primary: #FFFFFF;
+            --text-secondary: #FFFF00;
+            --brand-primary: #00FFFF;
+            --brand-acacia: #FFFF00;
+            --brand-gold: #00FFFF;
+            --status-ok-bg: #000000;
+            --status-ok-border: #00FFFF;
+            --status-warn-bg: #000000;
+            --status-warn-border: #FFFF00;
+            --status-crit-bg: #000000;
+            --status-crit-border: #FF6B6B;
+            --border-color: #FFFFFF;
+            --focus-ring: #FFFF00;
+        }
+
+        [data-dyslexic="true"] {
+            --font-family: 'Trebuchet MS', Verdana, Arial, sans-serif;
+            letter-spacing: 0.06em;
+            word-spacing: 0.14em;
+            --line-height: 1.85;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: calc(20px * var(--font-scale));
+            line-height: var(--line-height);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        /* Sección 4.12: Espaciado real entre párrafos mediante CSS sin líneas en blanco */
+        p {
+            margin-bottom: var(--para-spacing);
+        }
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Enlace de salto para navegación por teclado y lectores de pantalla */
+        .skip-link {
+            position: absolute;
+            top: -60px;
+            left: 0;
+            background: var(--brand-acacia);
+            color: #FFFFFF;
+            padding: 12px 20px;
+            z-index: 2000;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: 4px solid var(--focus-ring);
+        }
+
+        /* Barra Superior de Accesibilidad */
+        .a11y-toolbar {
+            background-color: var(--bg-secondary);
+            border-bottom: 3px solid var(--brand-acacia);
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn-tool {
+            background-color: var(--bg-accent);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85em;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-tool:hover, .btn-tool:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+            border-color: var(--brand-primary);
+        }
+
+        .btn-tool[aria-pressed="true"] {
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            border-color: var(--brand-acacia);
+        }
+
+        [data-theme="high-contrast"] .btn-tool[aria-pressed="true"],
+        [data-theme="dark"] .btn-tool[aria-pressed="true"] {
+            color: #000000;
+        }
+
+        /* Barra de progreso */
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-accent);
+        }
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: var(--brand-acacia);
+            transition: width 0.25s ease;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+
+        /* Encabezado Principal limpio sin tramas ni degradados (Sección 4.8) */
+        header.session-header {
+            background-color: var(--bg-secondary);
+            border: 3px solid var(--brand-acacia);
+            border-left: 12px solid var(--brand-acacia);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .unit-tag {
+            display: inline-block;
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            padding: 0.3rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.8em;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.75rem;
+        }
+
+        [data-theme="high-contrast"] .unit-tag,
+        [data-theme="dark"] .unit-tag {
+            color: #000000;
+        }
+
+        h1 {
+            font-size: 1.75em;
+            line-height: 1.25;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-size: 1.4em;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--brand-primary);
+            border-bottom: 3px solid var(--border-color);
+            padding-bottom: 0.4rem;
+        }
+
+        h3 {
+            font-size: 1.15em;
+            line-height: 1.35;
+            margin-bottom: 0.6rem;
+            color: var(--brand-acacia);
+        }
+
+        /* Navegación de Pestañas con soporte de teclado (Sección 6 ACACIA) */
+        nav.tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background-color: var(--bg-secondary);
+            padding: 0.75rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 0.75rem 0.65rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85em;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .tab-btn:hover, .tab-btn:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+            border-color: var(--brand-acacia);
+        }
+
+        .tab-btn[aria-selected="true"] {
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            border-color: var(--brand-primary);
+        }
+
+        [data-theme="high-contrast"] .tab-btn[aria-selected="true"],
+        [data-theme="dark"] .tab-btn[aria-selected="true"] {
+            color: #000000;
+        }
+
+        section.tab-panel {
+            display: none;
+        }
+        section.tab-panel.active {
+            display: block;
+        }
+
+        .content-card {
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .callout-box {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--brand-primary);
+            border-left: 8px solid var(--brand-primary);
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1.25rem 0;
+        }
+
+        .callout-warn {
+            background-color: var(--status-warn-bg);
+            border-color: var(--status-warn-border);
+            border-left-width: 8px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .item-card {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-top: 6px solid var(--brand-acacia);
+            border-radius: 10px;
+            padding: 1.35rem;
+        }
+
+        .badge-label {
+            display: inline-block;
+            border: 2px solid var(--brand-primary);
+            color: var(--brand-primary);
+            font-weight: 700;
+            font-size: 0.75em;
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+        }
+
+        figure.scene-description {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin: 1rem 0 1.25rem;
+        }
+
+        figure.scene-description figcaption {
+            font-weight: 700;
+            color: var(--brand-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tablas Simples Bidimensionales (Secciones 4.2 y 4.5 ACACIA) */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.25rem 0;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table.accessible-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background-color: var(--bg-secondary);
+        }
+
+        table.accessible-table caption {
+            padding: 0.85rem 1rem;
+            font-weight: 700;
+            text-align: left;
+            background-color: var(--bg-accent);
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        table.accessible-table th {
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            font-weight: 700;
+        }
+
+        [data-theme="high-contrast"] table.accessible-table th,
+        [data-theme="dark"] table.accessible-table th {
+            color: #000000;
+        }
+
+        table.accessible-table td {
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        table.accessible-table tbody tr:nth-child(even) {
+            background-color: var(--bg-primary);
+        }
+
+        /* Niveles de Riesgo con doble codificación (Texto + Borde/Símbolo) */
+        .risk-level-low {
+            background-color: var(--status-ok-bg);
+            border-left: 6px solid var(--status-ok-border);
+            font-weight: 700;
+        }
+        .risk-level-mod {
+            background-color: var(--status-warn-bg);
+            border-left: 6px solid var(--status-warn-border);
+            font-weight: 700;
+        }
+        .risk-level-high {
+            background-color: var(--status-crit-bg);
+            border-left: 6px solid var(--status-crit-border);
+            font-weight: 700;
+        }
+
+        /* Formularios y Controles Interactivos */
+        .field-block {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        select, input[type="text"], textarea {
+            width: 100%;
+            padding: 0.65rem;
+            border-radius: 8px;
+            border: 2px solid var(--text-primary);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9em;
+        }
+
+        select:focus, input[type="text"]:focus, textarea:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .btn-action {
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            border: 2px solid var(--brand-acacia);
+            padding: 0.75rem 1.35rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95em;
+            cursor: pointer;
+        }
+
+        [data-theme="high-contrast"] .btn-action,
+        [data-theme="dark"] .btn-action {
+            color: #000000;
+        }
+
+        .btn-action:hover, .btn-action:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .feedback-panel {
+            margin-top: 1.15rem;
+            padding: 1.15rem;
+            border-radius: 8px;
+            border: 3px solid var(--brand-primary);
+            background-color: var(--bg-accent);
+            display: none;
+        }
+        .feedback-panel.show {
+            display: block;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        ul.acacia-bullets, ol.acacia-list {
+            padding-left: 1.75rem;
+        }
+        ul.acacia-bullets li, ol.acacia-list li {
+            margin-bottom: 0.6rem;
+        }
+        ul.acacia-bullets li::marker, ol.acacia-list li::marker {
+            color: var(--brand-acacia);
+            font-weight: 700;
+        }
+
+        .panel-footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.25rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        kbd {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.1rem 0.45rem;
+            font-family: monospace;
+            font-size: 0.9em;
+            font-weight: 700;
+        }
+
+        @media (max-width: 680px) {
+            body { font-size: calc(18px * var(--font-scale)); }
+        }
+    </style>
+</head>
+<body>
+    <a href="#contenido-principal" class="skip-link">Saltar directamente al contenido principal de la Sesión 04</a>
+
+    <!-- Barra Universal de Accesibilidad (WCAG / UDL / ACACIA) -->
+    <div class="a11y-toolbar" role="region" aria-label="Barra de herramientas de accesibilidad y personalización">
+        <div class="toolbar-group">
+            <span style="font-weight: 700; font-size: 0.85em;">Accesibilidad:</span>
+            <button type="button" class="btn-tool" id="btn-dec-font" aria-label="Disminuir tamaño de letra">A−</button>
+            <button type="button" class="btn-tool" id="btn-inc-font" aria-label="Aumentar tamaño de letra">A+</button>
+            <button type="button" class="btn-tool" id="btn-dyslexia" aria-pressed="false">Lectura Fácil (Dislexia)</button>
+            <button type="button" class="btn-tool" id="btn-theme">Contraste: Estándar</button>
+        </div>
+        <div class="toolbar-group">
+            <button type="button" class="btn-tool" id="btn-read" aria-label="Escuchar narración de la sección actual">🔊 Narrar sección</button>
+            <button type="button" class="btn-tool" id="btn-stop-read" style="display:none;" aria-label="Detener narración en voz alta">⏹ Detener voz</button>
+        </div>
+    </div>
+
+    <div class="progress-track" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="6" aria-label="Progreso de módulos de la Sesión 04">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <main id="contenido-principal" class="container">
+        <!-- Encabezado Único (Sección 4.3 ACACIA) -->
+        <header class="session-header">
+            <span class="unit-tag">Unidad II · Sesión 04 · Seguridad e Higiene Laboral</span>
+            <h1>Identificación de Agentes Contaminantes y Evaluación de Riesgos</h1>
+            <p>
+                Recurso didáctico interactivo configurado bajo criterios de accesibilidad digital (tipografía sin gracias, alto contraste independiente del color, tablas simples bidimensionales, descripciones alternativas completas y navegación integral por teclado).
+            </p>
+        </header>
+
+        <!-- Navegación entre las 6 secciones temáticas -->
+        <nav class="tabs-nav" role="tablist" aria-label="Secciones de la Sesión 04 (Use flechas izquierda y derecha para navegar)">
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="panel-1" tabindex="0">1. Objetivo y Síntesis</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">2. Ejercicio 04: Proyección</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">3. Fundamentos de Evaluación</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-4" aria-selected="false" aria-controls="panel-4" tabindex="-1">4. Métodos de Evaluación</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-5" aria-selected="false" aria-controls="panel-5" tabindex="-1">5. Ejercicio 05: Laboratorio</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-6" aria-selected="false" aria-controls="panel-6" tabindex="-1">6. Guía ACACIA / UDL</button>
+        </nav>
+
+        <!-- ======================================================================
+             SECCIÓN 1: OBJETIVO Y CUADRO INTEGRADOR DE CLASIFICACIÓN
+             ====================================================================== -->
+        <section id="panel-1" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-1" tabindex="0">
+            <div class="content-card">
+                <h2>1. Objetivo de Aprendizaje de la Sesión 04</h2>
+                <div class="callout-box">
+                    <p>
+                        Al finalizar la sesión, el estudiante <strong>aplicará métodos de evaluación simple cualitativa de riesgos</strong> ante diversos peligros y determinará sus respectivas medidas preventivas.
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>2. Cuadro Integrador: Taxonomía de Riesgos, Agentes, Efectos y Ejemplos</h2>
+                <p>
+                    Antes de aplicar los métodos de evaluación, repasa la matriz completa que articula cada tipo de riesgo con sus agentes contaminantes, lesiones típicas y accidentes comunes:
+                </p>
+
+                <!-- Tabla simple bidimensional sin celdas combinadas ni vacías -->
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 1. Clasificación integral de riesgos laborales: definición, agentes contaminantes, efectos y ejemplos</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Tipo de Riesgo</th>
+                                <th scope="col">¿Qué es?</th>
+                                <th scope="col">Agentes / Contaminantes</th>
+                                <th scope="col">Efectos y Lesiones</th>
+                                <th scope="col">Ejemplos / Accidentes Comunes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Mecánico</strong></td>
+                                <td>Riesgo generado por máquinas, herramientas, equipos o superficies que pueden causar daño físico.</td>
+                                <td>Partes móviles, bordes cortantes y objetos en movimiento.</td>
+                                <td>Cortes, golpes, fracturas, amputaciones y atrapamientos.</td>
+                                <td>Prensas, bandas transportadoras y herramientas manuales.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Eléctrico</strong></td>
+                                <td>Riesgo derivado del contacto directo o indirecto con energía eléctrica.</td>
+                                <td>Corriente eléctrica, cables energizados y equipos defectuosos.</td>
+                                <td>Quemaduras, electrocución y paro cardiorrespiratorio.</td>
+                                <td>Tableros eléctricos, extensiones y motores eléctricos.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Físico</strong></td>
+                                <td>Riesgo originado por factores ambientales de naturaleza física.</td>
+                                <td>Ruido, presión, vibraciones, radiaciones, temperaturas extremas e iluminación inadecuada.</td>
+                                <td>Pérdida auditiva, estrés térmico, fatiga visual, quemaduras y descompresión.</td>
+                                <td>Hornos, compresores, radiación UV y cámaras frías.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Químico</strong></td>
+                                <td>Riesgo causado por la exposición a sustancias químicas peligrosas.</td>
+                                <td>Gases, vapores, polvos, humos, líquidos corrosivos o tóxicos, ácidos, solventes, pinturas, derrames y fugas (cloro, amoníaco).</td>
+                                <td>Intoxicaciones, quemaduras químicas, alergias y enfermedades respiratorias.</td>
+                                <td>Derrames, fugas, inhalación o exposición a sustancias químicas peligrosas.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5. Biológico</strong></td>
+                                <td>Riesgo derivado de organismos vivos o sus productos.</td>
+                                <td>Bacterias, virus, hongos, parásitos y fluidos biológicos.</td>
+                                <td>Infecciones, alergias y enfermedades contagiosas.</td>
+                                <td>Residuos biológicos, aguas residuales y laboratorios.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6. Ergonómico</strong></td>
+                                <td>Riesgo asociado a la adaptación inadecuada entre el trabajador y su actividad física.</td>
+                                <td>Posturas forzadas, movimientos repetitivos y sobreesfuerzos.</td>
+                                <td>Lesiones musculoesqueléticas, dolor lumbar y tendinitis.</td>
+                                <td>Levantamiento de cargas y trabajo prolongado en computadora.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>7. Psicosocial</strong></td>
+                                <td>Riesgo derivado de la organización y ambiente de trabajo que afecta la salud mental y social.</td>
+                                <td>Estrés laboral, exceso de carga de trabajo, acoso y mala comunicación.</td>
+                                <td>Ansiedad, depresión, agotamiento y disminución del desempeño.</td>
+                                <td>Jornadas prolongadas, presión por resultados y conflictos laborales.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <span>Sección 1 de 6</span>
+                <button type="button" class="btn-action" onclick="activateTab(2)">Continuar a Ejercicio 04: Análisis de Proyección →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 2: EJERCICIO 04 - OBSERVACIÓN Y ANÁLISIS DE PROYECCIÓN
+             ====================================================================== -->
+        <section id="panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-2" tabindex="0">
+            <div class="content-card">
+                <h2>Ejercicio 04: Análisis de Riesgos y Letalidad en Escenas Proyectadas</h2>
+                <p>
+                    <strong>Instrucciones del ejercicio:</strong>
+                </p>
+                <ol class="acacia-list">
+                    <li>Observar la proyección e identificar los riesgos a los que se exponen los personajes.</li>
+                    <li>Cotejar con tus compañeros las observaciones respecto a las tres cuestiones clave.</li>
+                    <li>Proponer medidas concretas para eliminar los incidentes observados en la proyección.</li>
+                </ol>
+
+                <figure class="scene-description">
+                    <figcaption>Descripción alternativa de las escenas de la proyección (Sección 4.1 ACACIA):</figcaption>
+                    <p>
+                        <strong>Escena A (Exterior / Tránsito vehicular):</strong> Un hombre vestido con chaqueta oscura y pantalón claro camina distraído por un área verde junto a una vialidad pavimentada sin acera delimitada ni señalización peatonal, mientras un automóvil se aproxima en primer plano a corta distancia, exponiéndolo a un riesgo mecánico de atropellamiento con alta probabilidad de fatalidad.
+                    </p>
+                    <p>
+                        <strong>Escena B (Interior de oficina / Estación de cómputo):</strong> Un trabajador de oficina sentado en una silla giratoria manipula un equipo electrónico/impresora directamente sobre sus piernas con cables colgando y postura encorvada, frente a un escritorio saturado, exponiéndose a riesgo eléctrico por manipulación de equipo energizado, riesgo ergonómico por postura forzada y riesgo mecánico por caída del equipo.
+                    </p>
+                </figure>
+
+                <h3>Cuestionario de Resultados y Análisis Crítico</h3>
+                <div class="field-block">
+                    <label for="ej04-q1">1. ¿Cuáles fueron los riesgos que pudieron identificar en las escenas?</label>
+                    <textarea id="ej04-q1" rows="3" placeholder="Ej. Riesgo mecánico (atropellamiento en vía sin banqueta y caída de equipo), riesgo eléctrico (manipulación de equipo conectado sobre el cuerpo) y riesgo ergonómico..."></textarea>
+                </div>
+
+                <div class="field-block">
+                    <label for="ej04-q2">2. Propón medidas para eliminar los incidentes observados en la proyección:</label>
+                    <textarea id="ej04-q2" rows="3" placeholder="Ej. Delimitar senderos peatonales con barreras físicas; colocar el equipo sobre superficie estable y desconectar antes de manipular..."></textarea>
+                </div>
+
+                <div class="field-block">
+                    <label for="ej04-q3">3. ¿Cuál crees que tiene mayores posibilidades de morir y por qué (severidad vs. probabilidad)?</label>
+                    <select id="ej04-q3">
+                        <option value="">-- Selecciona el escenario de mayor letalidad --</option>
+                        <option value="escena-a">Escena A: Peatón transitando junto a vialidad vehicular sin protección física (energía cinética de impacto mortal)</option>
+                        <option value="escena-b">Escena B: Trabajador de oficina manipulando equipo sobre sus piernas</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn-action" onclick="evaluarEjercicio04()">Validar Análisis del Ejercicio 04</button>
+                <div id="fb-ej04" class="feedback-panel" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(1)">← Anterior: Objetivo y Síntesis</button>
+                <button type="button" class="btn-action" onclick="activateTab(3)">Continuar a Fundamentos de Evaluación →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 3: FUNDAMENTOS DE EVALUACIÓN (LOS 3 RECIPIENTES Y LA TRÍADA)
+             ====================================================================== -->
+        <section id="panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-3" tabindex="0">
+            <div class="content-card">
+                <h2>Fundamentos de Evaluación: Peligro Oculto y Tríada del Riesgo</h2>
+                <p>
+                    Para comprender por qué evaluamos los riesgos antes de operar, analiza el experimento conceptual de los <strong>tres recipientes con líquido transparente sin etiqueta</strong>:
+                </p>
+
+                <div class="grid-cards">
+                    <article class="item-card">
+                        <span class="badge-label">Recipiente 1</span>
+                        <h3>Agua Pura</h3>
+                        <p><strong>Apariencia visual:</strong> Líquido transparente e incoloro.</p>
+                        <p><strong>Nivel de peligro intrínseco:</strong> Inocuo en condiciones normales de manipulación.</p>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Recipiente 2</span>
+                        <h3>Agua con Tierra / Sedimento</h3>
+                        <p><strong>Apariencia visual:</strong> Líquido con partículas en suspensión.</p>
+                        <p><strong>Nivel de peligro intrínseco:</strong> Contaminación física o biológica moderada si se ingiere o entra en contacto con mucosas.</p>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Recipiente 3</span>
+                        <h3>Gasolina (Hidrocarburo Volátil)</h3>
+                        <p><strong>Apariencia visual:</strong> Líquido transparente indistinguible a simple vista del agua sin etiqueta.</p>
+                        <p><strong>Nivel de peligro intrínseco:</strong> Altamente inflamable, tóxico por inhalación e ingestión; riesgo de incendio o explosión ante una chispa.</p>
+                    </article>
+                </div>
+
+                <div class="callout-box callout-warn" style="margin-top: 1.5rem;">
+                    <h3>¿Cómo evaluamos los riesgos? Los 3 Factores Fundamentales</h3>
+                    <p>
+                        Cuando los recipientes carecen de etiqueta o las condiciones operativas no están controladas, la magnitud del riesgo se determina evaluando tres variables:
+                    </p>
+                    <ol class="acacia-list">
+                        <li><strong>Exposición:</strong> Frecuencia y tiempo durante el cual el trabajador entra en contacto con el agente contaminante o fuente de peligro.</li>
+                        <li><strong>Probabilidad:</strong> Posibilidad de que el peligro se materialice en un incidente bajo las condiciones de control existentes.</li>
+                        <li><strong>Consecuencia (Severidad):</strong> Gravedad del daño físico, químico o a la salud que sufriría la persona o las instalaciones si ocurre el evento.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(2)">← Anterior: Ejercicio 04</button>
+                <button type="button" class="btn-action" onclick="activateTab(4)">Continuar a Métodos de Evaluación →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 4: LOS 4 MÉTODOS DE EVALUACIÓN DE RIESGOS
+             ====================================================================== -->
+        <section id="panel-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-4" tabindex="0">
+            <div class="content-card">
+                <h2>Los 4 Métodos de Evaluación de Riesgos</h2>
+                <p>
+                    La higiene y seguridad industrial emplea cuatro enfoques metodológicos complementarios según el nivel de profundidad requerido:
+                </p>
+
+                <div class="grid-cards">
+                    <article class="item-card">
+                        <span class="badge-label">Método 01</span>
+                        <h3>1. Métodos Cualitativos</h3>
+                        <p>
+                            Identifican posibles riesgos y las causas que los originan cuando los factores de riesgo se materializan, cruzando <strong>Probabilidad</strong> y <strong>Severidad (Consecuencias)</strong> en matrices descriptivas.
+                        </p>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Método 02</span>
+                        <h3>2. Métodos Semicuantitativos</h3>
+                        <p>
+                            Asignan <strong>puntuaciones o índices numéricos</strong> (por ejemplo, escala del 1 al 5) a diferentes factores de riesgo previsibles para clasificarlos y priorizar un plan de actuación.
+                        </p>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Método 03</span>
+                        <h3>3. Métodos Cuantitativos</h3>
+                        <p>
+                            Calculan matemáticamente tanto la <strong>probabilidad esperada de ocurrencia</strong> de un evento (tasas históricas de accidentalidad por trabajador expuesto) como la magnitud física de sus consecuencias.
+                        </p>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Método 04</span>
+                        <h3>4. Métodos Comparativos / Generalizados</h3>
+                        <p>
+                            Comparan instalaciones, procesos, máquinas o tareas con criterios normativos o referencias ya establecidas mediante <strong>Listas de verificación (Checklists)</strong>, Análisis de seguridad en las tareas (AST), Observación directa y Análisis preliminares de riesgo.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Ejemplos Reales de cada Método -->
+            <div class="content-card">
+                <h2>Ejemplos Aplicados de los Métodos de Evaluación</h2>
+
+                <h3>A. Ejemplo de Método Cualitativo: Reactor Químico de Resinas</h3>
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 2. Muestra de análisis cualitativo de riesgos en reactor químico de resinas</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Operación</th>
+                                <th scope="col">Riesgo</th>
+                                <th scope="col">Consecuencias</th>
+                                <th scope="col">Causas</th>
+                                <th scope="col">Prevención</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Acceso a plataforma de trabajo</strong></td>
+                                <td>Caída a distinto nivel en escalera de servicio.</td>
+                                <td>Lesiones incapacitantes.</td>
+                                <td>Peldaños metálicos deteriorados.</td>
+                                <td>Sustituir peldaños deteriorados por nuevos.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Adición manual de sólidos al reactor</strong></td>
+                                <td>Intoxicación aguda e inhalación súbita de vapores tóxicos.</td>
+                                <td>Daño respiratorio agudo / intoxicación sistémica.</td>
+                                <td>Apertura de la boca del reactor durante proceso a elevada temperatura sin funcionar extracción localizada.</td>
+                                <td>Instalar sistema de conexión automática del ventilador al abrir la boca del reactor.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>B. Matriz Cualitativa de Niveles de Riesgo (Probabilidad vs. Consecuencias)</h3>
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 3. Matriz cualitativa de estimación de niveles de riesgo</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Probabilidad</th>
+                                <th scope="col">Consecuencia: Ligeramente Dañino (Baja)</th>
+                                <th scope="col">Consecuencia: Dañino (Media)</th>
+                                <th scope="col">Consecuencia: Extremadamente Dañino (Alta)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Baja</th>
+                                <td class="risk-level-low">Riesgo Trivial / Muy Leve</td>
+                                <td class="risk-level-low">Riesgo Tolerable / Leve</td>
+                                <td class="risk-level-mod">Riesgo Moderado</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Media</th>
+                                <td class="risk-level-low">Riesgo Tolerable / Leve</td>
+                                <td class="risk-level-mod">Riesgo Moderado</td>
+                                <td class="risk-level-high">Riesgo Importante / Grave</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Alta</th>
+                                <td class="risk-level-mod">Riesgo Moderado</td>
+                                <td class="risk-level-high">Riesgo Importante / Grave</td>
+                                <td class="risk-level-high">Riesgo Intolerable / Muy Grave</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>C. Ejemplo de Método Semicuantitativo (Escala de Probabilidad 1 a 5)</h3>
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 4. Escala semicuantitativa de frecuencia anual</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Escala Cualitativa</th>
+                                <th scope="col">Valor Numérico</th>
+                                <th scope="col">Descripción Operativa</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Muy probable</strong></td>
+                                <td>5</td>
+                                <td>El evento ocurrirá con certeza o cinco o más veces en el año.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Probable</strong></td>
+                                <td>4</td>
+                                <td>El evento probablemente ocurre cuatro veces al año.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Medianamente probable</strong></td>
+                                <td>3</td>
+                                <td>El evento ocurre entre dos y tres veces al año.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Poco probable</strong></td>
+                                <td>2</td>
+                                <td>El evento ocurre una vez al año.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Improbable</strong></td>
+                                <td>1</td>
+                                <td>El evento ocurrirá solo en circunstancias excepcionales.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>D. Ejemplo de Método Cuantitativo y Método Comparativo (Lista de Verificación)</h3>
+                <div class="grid-cards">
+                    <article class="item-card">
+                        <span class="badge-label">Caso Cuantitativo</span>
+                        <h3>Fileteador Manual en Industria Procesadora</h3>
+                        <ul class="acacia-bullets">
+                            <li><strong>Riesgo:</strong> Cortes en manos con cuchillos en operación de fileteado.</li>
+                            <li><strong>Daños producidos:</strong> Heridas cortantes / lesiones con baja.</li>
+                            <li><strong>Accidentes en últimos 5 años:</strong> 182 eventos.</li>
+                            <li><strong>Trabajadores expuestos:</strong> 50 operarios.</li>
+                            <li><strong>Riesgo cuantificado:</strong> $182 \div (5 	imes 50) = \mathbf{0.728}$ cortes incapacitantes por año y trabajador.</li>
+                        </ul>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Caso Comparativo</span>
+                        <h3>Lista de Verificación: Herramientas Manuales</h3>
+                        <p>
+                            Evalúa con criterios <strong>SÍ / NO</strong> aspectos como diseño ergonómico, calidad, estado de conservación, suficiencia de herramientas, ubicación ordenada y fundas protectoras en herramientas cortantes o punzantes, clasificando el resultado en <em>Correcta, Mejorable, Deficiente o Muy Deficiente</em>.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(3)">← Anterior: Fundamentos de Evaluación</button>
+                <button type="button" class="btn-action" onclick="activateTab(5)">Continuar a Ejercicio 05: Laboratorio →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 5: EJERCICIO 05 - IDENTIFICACIÓN Y EVALUACIÓN EN LABORATORIO
+             ====================================================================== -->
+        <section id="panel-5" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-5" tabindex="0">
+            <div class="content-card">
+                <h2>Ejercicio 05: Identificación y Evaluación Cualitativa en Laboratorio</h2>
+                <p>
+                    <strong>Objetivo del ejercicio:</strong> Identificar los conceptos de <strong>peligro, riesgo, consecuencia y control</strong> en la escena real de laboratorio, y evaluar el nivel de riesgo utilizando la matriz cualitativa de probabilidad y severidad.
+                </p>
+
+                <figure class="scene-description">
+                    <figcaption>Descripción alternativa de la escena de laboratorio (Ejercicio 05):</figcaption>
+                    <p>
+                        En la fotografía del laboratorio químico se observan cinco situaciones peligrosas principales: (1) Cable eléctrico naranja atravesado en el piso junto a un charco de líquido; (2) Piso mojado con derrame de líquido y señalización amarilla de peligro; (3) Centrífuga industrial operando con la tapa abierta y rotor girando sin guarda; (4) Frasco de vidrio con líquido ámbar etiquetado de forma deficiente como <strong>«SOLVENTES NO IDENT.»</strong> sobre la mesa de trabajo; y (5) Analista trabajando con postura cervical encorvada frente al microscopio y estantes saturados de frascos químicos.
+                    </p>
+                </figure>
+
+                <h3>Parte 1 y Parte 2: Matriz Interactiva de Identificación y Evaluación Cualitativa</h3>
+                <p>
+                    La fila 1 muestra el ejemplo resuelto de la presentación. Completa las filas 2 a 5 seleccionando la <strong>Probabilidad</strong> y la <strong>Severidad</strong> para calcular automáticamente el <strong>Nivel de Riesgo</strong> según la matriz cualitativa:
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 5. Matriz de identificación (Peligro, Riesgo, Consecuencia, Control) y evaluación cualitativa (Probabilidad × Severidad)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Peligro (¿Qué puede causar daño?)</th>
+                                <th scope="col">Riesgo (¿Qué exposición existe?)</th>
+                                <th scope="col">Consecuencia (¿Qué podría ocurrir?)</th>
+                                <th scope="col">Control (¿Qué debe hacerse?)</th>
+                                <th scope="col">Probabilidad</th>
+                                <th scope="col">Severidad</th>
+                                <th scope="col">Nivel de Riesgo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Fila 1: Ejemplo dado en el PDF -->
+                            <tr>
+                                <td><strong>1. Cable eléctrico en el piso</strong> (junto a zona húmeda)</td>
+                                <td>Tropiezo o contacto con humedad</td>
+                                <td>Caída o descarga eléctrica</td>
+                                <td>Retirar el cable y canalizarlo correctamente</td>
+                                <td>Alta</td>
+                                <td>Media</td>
+                                <td class="risk-level-high">Riesgo grave (Ejemplo)</td>
+                            </tr>
+                            <!-- Fila 2 -->
+                            <tr>
+                                <td><strong>2. Centrífuga operando con tapa abierta</strong> y rotor girando</td>
+                                <td>Atrapamiento mecánico o proyección de tubos</td>
+                                <td>Amputación, fracturas o heridas graves en cara/manos</td>
+                                <td>Detener equipo, reparar interbloqueo de tapa y colocar guarda</td>
+                                <td>
+                                    <label for="f2-p" class="sr-only">Probabilidad peligro 2</label>
+                                    <select id="f2-p" onchange="calcularNivelFila(2)">
+                                        <option value="">-- Elegir --</option>
+                                        <option value="Baja">Baja</option>
+                                        <option value="Media">Media</option>
+                                        <option value="Alta">Alta</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <label for="f2-s" class="sr-only">Severidad peligro 2</label>
+                                    <select id="f2-s" onchange="calcularNivelFila(2)">
+                                        <option value="">-- Elegir --</option>
+                                        <option value="Baja">Baja</option>
+                                        <option value="Media">Media</option>
+                                        <option value="Alta">Alta</option>
+                                    </select>
+                                </td>
+                                <td id="f2-res">Pendiente de evaluar</td>
+                            </tr>
+                            <!-- Fila 3 -->
+                            <tr>
+                                <td><strong>3. Frasco «SOLVENTES NO IDENT.»</strong> abierto en mesa de trabajo</td>
+                                <td>Inhalación de vapores, contacto dérmico o mezcla incompatible</td>
+                                <td>Intoxicación aguda, dermatosis o incendio</td>
+                                <td>Identificar contenido, etiquetar bajo SGA y trasladar a campana</td>
+                                <td>
+                                    <label for="f3-p" class="sr-only">Probabilidad peligro 3</label>
+                                    <select id="f3-p" onchange="calcularNivelFila(3)">
+                                        <option value="">-- Elegir --</option>
+                                        <option value="Baja">Baja</option>
+                                        <option value="Media">Media</option>
+                                        <option value="Alta">Alta</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <label for="f3-s" class="sr-only">Severidad peligro 3</label>
+                                    <select id="f3-s" onchange="calcularNivelFila(3)">
+                                        <option value="">-- Elegir --</option>
+                                        <option value="Baja">Baja</option>
+                                        <option value="Media">Media</option>
+                                        <option value="Alta">Alta</option>
+                                    </select>
+                                </td>
+                                <td id="f3-res">Pendiente de evaluar</td>
+                            </tr>
+                            <!-- Fila 4 -->
+                            <tr>
+                                <td><strong>4. Piso mojado con derrame de líquido</strong> en pasillo principal</td>
+                                <td>Resbalón y caída al mismo nivel durante tránsito</td>
+                                <td>Contusiones, esguinces o traumatismo craneal</td>
+                                <td>Absorber y secar derrame de inmediato; restringir paso</td>
+                                <td>
+                                    <label for="f4-p" class="sr-only">Probabilidad peligro 4</label>
+                                    <select id="f4-p" onchange="calcularNivelFila(4)">
+                                        <option value="">-- Elegir --</option>
+                                        <option value="Baja">Baja</option>
+                                        <option value="Media">Media</option>
+                                        <option value="Alta">Alta</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <label for="f4-s" class="sr-only">Severidad peligro 4</label>
+                                    <select id="f4-s" onchange="calcularNivelFila(4)">
+                                        <option value="">-- Elegir --</option>
+                                        <option value="Baja">Baja</option>
+                                        <option value="Media">Media</option>
+                                        <option value="Alta">Alta</option>
+                                    </select>
+                                </td>
+                                <td id="f4-res">Pendiente de evaluar</td>
+                            </tr>
+                            <!-- Fila 5 -->
+                            <tr>
+                                <td><strong>5. Postura forzada prolongada</strong> frente a microscopio y estantes saturados</td>
+                                <td>Sobrecarga cervical/lumbar y caída de frascos superiores</td>
+                                <td>Lumbalgia, tendinitis o golpes por caída de objetos</td>
+                                <td>Ajustar altura de silla/microscopio y reordenar reactivos con contención</td>
+                                <td>
+                                    <label for="f5-p" class="sr-only">Probabilidad peligro 5</label>
+                                    <select id="f5-p" onchange="calcularNivelFila(5)">
+                                        <option value="">-- Elegir --</option>
+                                        <option value="Baja">Baja</option>
+                                        <option value="Media">Media</option>
+                                        <option value="Alta">Alta</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <label for="f5-s" class="sr-only">Severidad peligro 5</label>
+                                    <select id="f5-s" onchange="calcularNivelFila(5)">
+                                        <option value="">-- Elegir --</option>
+                                        <option value="Baja">Baja</option>
+                                        <option value="Media">Media</option>
+                                        <option value="Alta">Alta</option>
+                                    </select>
+                                </td>
+                                <td id="f5-res">Pendiente de evaluar</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Parte 3: Preguntas de Discusión y Síntesis Crítica</h3>
+                <ol class="acacia-list">
+                    <li>¿Cuáles fueron los peligros más críticos encontrados?</li>
+                    <li>¿Qué riesgo obtuvo la clasificación más alta?</li>
+                    <li>¿Qué controles permitirían eliminar o reducir dicho riesgo?</li>
+                    <li>Si no se aplican controles, ¿cuál podría tener las consecuencias más graves para las personas o las instalaciones?</li>
+                </ol>
+
+                <button type="button" class="btn-action" onclick="mostrarGuiaDiscusion()">Ver Guía de Respuestas de Discusión</button>
+                <div id="fb-discusion" class="feedback-panel" role="status" aria-live="polite">
+                    <h3>Síntesis Técnica de la Parte 3</h3>
+                    <ul class="acacia-bullets">
+                        <li><strong>Peligros más críticos:</strong> El cable eléctrico energizado en contacto con el piso mojado (electrocución), la centrífuga abierta girando sin guarda (atrapamiento/proyección) y los solventes inflamables sin identificar (incendio/intoxicación).</li>
+                        <li><strong>Clasificación más alta:</strong> <em>Riesgo muy grave / Intolerable</em> (Probabilidad Alta × Severidad Alta) en la interacción agua-electricidad y la operación de la centrífuga sin interbloqueo.</li>
+                        <li><strong>Controles prioritarios (Jerarquía de controles):</strong> Eliminación y controles de ingeniería (desenergizar y canalizar cableado aéreo, enclavamiento de seguridad en tapa de centrífuga, extracción localizada y etiquetado SGA obligatorio).</li>
+                        <li><strong>Consecuencias sin control:</strong> Electrocución fatal del analista que camina hacia el charco o incendio/explosión de solventes volátiles con afectación total al laboratorio.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(4)">← Anterior: Métodos de Evaluación</button>
+                <button type="button" class="btn-action" onclick="activateTab(6)">Ver Pautas ACACIA / UDL →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 6: CUMPLIMIENTO DE PAUTAS ACACIA / UDL / WCAG
+             ====================================================================== -->
+        <section id="panel-6" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-6" tabindex="0">
+            <div class="content-card">
+                <h2>Configuración de Accesibilidad Digital (Pautas ACACIA / WCAG)</h2>
+                <p>
+                    Este recurso web HTML5 aplica sistemáticamente los criterios de diseño accesible del Proyecto ACACIA (Gutiérrez y Restrepo &amp; Martínez Rodríguez) y los estándares WCAG:
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 6. Verificación de criterios de accesibilidad digital en la Sesión 04</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Criterio ACACIA / WCAG</th>
+                                <th scope="col">Implementación Técnica en este Recurso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tipografía sin gracias y tamaño mínimo (&ge;14 pt)</strong></td>
+                                <td>Fuente <code>Trebuchet MS</code> en tamaño base de 20 px escalable hasta 28 px, eliminando tipografías con <em>Serif</em> y textos diminutos.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Independencia del color y alto contraste</strong></td>
+                                <td>Las matrices de nivel de riesgo combinan etiquetas textuales explícitas (<em>Riesgo muy leve, leve, moderado, grave, muy grave</em>) con bordes gruesos diferenciados y tres modos de contraste.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Descripciones alternativas completas</strong></td>
+                                <td>Las escenas de la proyección (Ejercicio 04) y del laboratorio químico (Ejercicio 05) cuentan con descripción textual estructurada en <code>&lt;figure&gt;</code> y <code>&lt;figcaption&gt;</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tablas simples bidimensionales</strong></td>
+                                <td>Todas las matrices cuentan con <code>&lt;caption&gt;</code>, encabezados <code>&lt;th scope="col"&gt;</code> / <code>&lt;th scope="row"&gt;</code> y etiquetas <code>&lt;label&gt;</code> vinculadas sin celdas combinadas.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Navegación integral por teclado y voz</strong></td>
+                                <td>Soporte para <kbd>Tab</kbd>, <kbd>Flecha Izquierda</kbd> / <kbd>Flecha Derecha</kbd> entre secciones y atajo <kbd>Alt</kbd>+<kbd>L</kbd> para narración en voz alta.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(5)">← Anterior: Ejercicio 05</button>
+                <button type="button" class="btn-action" onclick="activateTab(1)">↻ Volver a la Sección 1</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const totalTabs = 6;
+        const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+
+        function activateTab(tabIndex) {
+            stopSpeech();
+            for (let i = 1; i <= totalTabs; i++) {
+                const panel = document.getElementById(`panel-${i}`);
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const isSelected = (i === tabIndex);
+
+                panel.classList.toggle('active', isSelected);
+                btn.setAttribute('aria-selected', isSelected);
+                btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+            }
+
+            const progressFill = document.getElementById('progress-fill');
+            const progressTrack = progressFill.parentElement;
+            progressFill.style.width = `${(tabIndex / totalTabs) * 100}%`;
+            progressTrack.setAttribute('aria-valuenow', tabIndex);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navegación por teclado en pestañas
+        tabButtons.forEach((btn, idx) => {
+            btn.addEventListener('click', () => activateTab(idx + 1));
+            btn.addEventListener('keydown', (e) => {
+                let targetIdx = null;
+                if (e.key === 'ArrowRight') {
+                    targetIdx = (idx + 1) % totalTabs;
+                } else if (e.key === 'ArrowLeft') {
+                    targetIdx = (idx - 1 + totalTabs) % totalTabs;
+                } else if (e.key === 'Home') {
+                    targetIdx = 0;
+                } else if (e.key === 'End') {
+                    targetIdx = totalTabs - 1;
+                }
+                if (targetIdx !== null) {
+                    e.preventDefault();
+                    activateTab(targetIdx + 1);
+                    tabButtons[targetIdx].focus();
+                }
+            });
+        });
+
+        // Escalado de fuente accesible
+        let currentScale = 1;
+        document.getElementById('btn-inc-font').addEventListener('click', () => {
+            if (currentScale < 1.45) {
+                currentScale = Math.round((currentScale + 0.1) * 10) / 10;
+                document.documentElement.style.setProperty('--font-scale', currentScale);
+            }
+        });
+
+        document.getElementById('btn-dec-font').addEventListener('click', () => {
+            if (currentScale > 0.85) {
+                currentScale = Math.round((currentScale - 0.1) * 10) / 10;
+                document.documentElement.style.setProperty('--font-scale', currentScale);
+            }
+        });
+
+        // Modo Lectura Fácil / Dislexia
+        const btnDyslexia = document.getElementById('btn-dyslexia');
+        btnDyslexia.addEventListener('click', () => {
+            const active = btnDyslexia.getAttribute('aria-pressed') === 'true';
+            btnDyslexia.setAttribute('aria-pressed', !active);
+            if (!active) {
+                document.documentElement.setAttribute('data-dyslexic', 'true');
+            } else {
+                document.documentElement.removeAttribute('data-dyslexic');
+            }
+        });
+
+        // Selector de contraste
+        const themeList = ['standard', 'dark', 'high-contrast'];
+        const themeNames = ['Contraste: Estándar', 'Contraste: Oscuro', 'Contraste: Alto AAA'];
+        let themeIdx = 0;
+
+        document.getElementById('btn-theme').addEventListener('click', (e) => {
+            themeIdx = (themeIdx + 1) % themeList.length;
+            const selected = themeList[themeIdx];
+            if (selected === 'standard') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', selected);
+            }
+            e.target.textContent = themeNames[themeIdx];
+        });
+
+        // Narración en Voz Alta (Web Speech API)
+        const btnRead = document.getElementById('btn-read');
+        const btnStopRead = document.getElementById('btn-stop-read');
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            btnRead.style.display = 'inline-flex';
+            btnStopRead.style.display = 'none';
+        }
+
+        function startSpeech() {
+            if (!('speechSynthesis' in window)) {
+                alert('Este navegador no dispone de síntesis de voz.');
+                return;
+            }
+            stopSpeech();
+            const activePanel = document.querySelector('.tab-panel.active');
+            const utterance = new SpeechSynthesisUtterance(activePanel.innerText);
+            utterance.lang = 'es-MX';
+            utterance.rate = 0.95;
+            utterance.onend = stopSpeech;
+            utterance.onerror = stopSpeech;
+
+            btnRead.style.display = 'none';
+            btnStopRead.style.display = 'inline-flex';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        btnRead.addEventListener('click', startSpeech);
+        btnStopRead.addEventListener('click', stopSpeech);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey && (e.key === 'l' || e.key === 'L')) {
+                e.preventDefault();
+                if (btnStopRead.style.display === 'inline-flex') {
+                    stopSpeech();
+                } else {
+                    startSpeech();
+                }
+            }
+        });
+
+        // Evaluación Ejercicio 04
+        function evaluarEjercicio04() {
+            const sel = document.getElementById('ej04-q3').value;
+            const fb = document.getElementById('fb-ej04');
+            fb.classList.add('show');
+
+            if (sel === 'escena-a') {
+                fb.innerHTML = '<strong>[Análisis Correcto]</strong> La <strong>Escena A</strong> presenta la mayor probabilidad de muerte inmediata debido al impacto vehicular directo contra un peatón sin barrera física ni acera delimitada. En la <strong>Escena B</strong> predominan riesgos eléctricos, ergonómicos y mecánicos menores (caída de equipo).';
+            } else if (sel === 'escena-b') {
+                fb.innerHTML = '<strong>[Revisa la severidad]</strong> Aunque la Escena B presenta riesgo eléctrico y ergonómico, la <strong>Escena A</strong> involucra energía cinética vehicular directa sobre un peatón sin protección, cuya consecuencia típica es fatal.';
+            } else {
+                fb.innerHTML = '<strong>[Selección pendiente]</strong> Elige en el punto 3 cuál de las dos escenas tiene mayor probabilidad de desenlace fatal.';
+            }
+        }
+
+        // Cálculo automático de Matriz Cualitativa en Ejercicio 05
+        const matrizCualitativa = {
+            'Baja-Baja': { texto: 'Riesgo muy leve', clase: 'risk-level-low' },
+            'Baja-Media': { texto: 'Riesgo leve', clase: 'risk-level-low' },
+            'Baja-Alta': { texto: 'Riesgo moderado', clase: 'risk-level-mod' },
+            'Media-Baja': { texto: 'Riesgo leve', clase: 'risk-level-low' },
+            'Media-Media': { texto: 'Riesgo moderado', clase: 'risk-level-mod' },
+            'Media-Alta': { texto: 'Riesgo grave', clase: 'risk-level-high' },
+            'Alta-Baja': { texto: 'Riesgo moderado', clase: 'risk-level-mod' },
+            'Alta-Media': { texto: 'Riesgo grave', clase: 'risk-level-high' },
+            'Alta-Alta': { texto: 'Riesgo muy grave', clase: 'risk-level-high' }
+        };
+
+        function calcularNivelFila(numFila) {
+            const prob = document.getElementById(`f${numFila}-p`).value;
+            const sev = document.getElementById(`f${numFila}-s`).value;
+            const celdaRes = document.getElementById(`f${numFila}-res`);
+
+            celdaRes.className = '';
+            if (!prob || !sev) {
+                celdaRes.textContent = 'Pendiente de evaluar';
+                return;
+            }
+
+            const resultado = matrizCualitativa[`${prob}-${sev}`];
+            celdaRes.textContent = resultado.texto;
+            celdaRes.classList.add(resultado.clase);
+        }
+
+        function mostrarGuiaDiscusion() {
+            document.getElementById('fb-discusion').classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
